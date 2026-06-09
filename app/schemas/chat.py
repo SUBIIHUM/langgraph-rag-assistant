@@ -28,3 +28,21 @@ class UploadResponse(BaseModel):
     filename: str
     file_hash: str
     chunks_inserted: int
+    message: str
+
+class DocumentItem(BaseModel):
+    filename: str
+    file_hash: str
+    file_type: str
+    chunks_count: int
+
+
+class DocumentListResponse(BaseModel):
+    documents_count: int
+    documents: list[DocumentItem]
+
+
+class DocumentDeleteResponse(BaseModel):
+    file_hash: str
+    chunks_deleted: int
+    message: str

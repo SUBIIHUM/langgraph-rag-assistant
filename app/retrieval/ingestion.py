@@ -30,6 +30,13 @@ def create_text_splitter() -> RecursiveCharacterTextSplitter:
         separators=["\n\n", "\n", ". ", " ", ""],
     )
 
+def document_exists(file_hash: str) -> bool:
+    result = vector_store.get(
+        where={"file_hash": file_hash},
+        include=["metadatas"],
+    )
+
+    return bool(result.get("ids"))
 
 def index_text_document(
     filename: str,
@@ -44,6 +51,15 @@ def index_text_document(
         raise ValueError("The uploaded file is empty.")
 
     file_hash = calculate_file_hash(content)
+    
+    if document_exists(file_hash):
+        return {
+            "filename": filename,
+            "file_hash": file_hash,
+            "chunks_inserted": 0,
+            "message": "This document is already indexed. Skipping.",
+            }
+
     splitter = create_text_splitter()
 
     source_document = Document(

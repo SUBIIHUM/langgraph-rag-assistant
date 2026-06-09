@@ -5,8 +5,15 @@ from app.retrieval.ingestion import index_text_document
 from app.schemas.chat import (
     ChatRequest,
     ChatResponse,
+    DocumentDeleteResponse,
+    DocumentListResponse,
     UploadResponse,
 )
+from app.retrieval.documents import (
+    delete_document_by_hash,
+    list_indexed_documents,
+)
+
 
 
 router = APIRouter()
@@ -69,4 +76,38 @@ async def chat(
         answer=result["answer"],
         route=result["route"],
         sources=result.get("sources", []),
+    )
+
+@router.get(
+    "/documents",
+    response_model=DocumentListResponse,
+)
+async def get_documents() -> DocumentListResponse:
+    documents = list_indexed_documents()
+
+    return DocumentListResponse(
+        documents_count=len(documents),
+        documents=documents,
+    )
+
+
+@router.delete(
+    "/documents/{file_hash}",
+    response_model=DocumentDeleteResponse,
+)
+async def delete_document(
+    file_hash: str,
+) -> DocumentDeleteResponse:
+    chunks_deleted = delete_document_by_hash(file_hash)
+
+    if chunks_deleted == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found.",
+        )
+
+    return DocumentDeleteResponse(
+        file_hash=file_hash,
+        chunks_deleted=chunks_deleted,
+        message="Document deleted successfully.",
     )

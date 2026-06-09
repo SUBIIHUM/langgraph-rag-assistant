@@ -5,7 +5,8 @@
     "expected_route": "general",
     "expected_grounded": false,
     "expected_document": null,
-    "expected_answer_keywords": ["Tokyo"]
+    "expected_answer_keywords": ["Tokyo"],
+    "expected_output": "The capital of Japan is Tokyo."
   },
   {
     "id": "policy_remote_days",
@@ -13,7 +14,8 @@
     "expected_route": "document",
     "expected_grounded": true,
     "expected_document": "company_policy.txt",
-    "expected_answer_keywords": ["two days"]
+    "expected_answer_keywords": ["two days"],
+    "expected_output": "Employees may work remotely up to two days per week."
   },
   {
     "id": "policy_working_hours",
@@ -21,7 +23,8 @@
     "expected_route": "document",
     "expected_grounded": true,
     "expected_document": "company_policy.txt",
-    "expected_answer_keywords": ["09:00", "18:00"]
+    "expected_answer_keywords": ["09:00", "18:00"],
+    "expected_output": "The normal working hours are from 09:00 to 18:00."
   },
   {
     "id": "policy_unknown_bonus",
@@ -29,17 +32,16 @@
     "expected_route": "document",
     "expected_grounded": false,
     "expected_document": null,
-    "expected_answer_keywords": []
+    "expected_answer_keywords": [],
+    "expected_output": "The assistant should state that the indexed documents do not provide enough information about an annual employee bonus."
   },
   {
     "id": "dissertation_method",
-    "query": "What computational method is used for option pricing in the dissertation?",
+    "query": "What computational method and GPU acceleration technology are used for option pricing in the dissertation?",
     "expected_route": "document",
     "expected_grounded": true,
     "expected_document": "Muratbay_Abilmansur_Disser.pdf",
-    "expected_answer_keywords": [
-      "Monte Carlo",
-      "CUDA"
-    ]
+    "expected_answer_keywords": ["Monte Carlo", "CUDA"],
+    "expected_output": "The dissertation uses Monte Carlo simulation for option pricing and CUDA for GPU acceleration."
   }
 ]

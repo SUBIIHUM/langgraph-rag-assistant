@@ -1,16 +1,27 @@
 from typing import Any
 
+
 from app.agent.state import AgentState
-from app.retrieval.service import (
-    format_context,
-    search_documents,
-)
+from app.core.config import get_settings
+from app.mcp.client import search_documents_via_mcp
+from app.retrieval.service import format_context, search_documents
 
 
 async def retrieve_documents(
     state: AgentState,
 ) -> dict[str, Any]:
-    chunks = await search_documents(state["query"])
+    settings = get_settings()
+
+    if settings.mcp_enabled:
+        chunks = await search_documents_via_mcp(
+            query=state["query"],
+        )
+        retrieval_status = "relevant_context_found_via_mcp"
+    else:
+        chunks = await search_documents(
+            query=state["query"],
+        )
+        retrieval_status = "relevant_context_found"
 
     if not chunks:
         return {
@@ -35,5 +46,5 @@ async def retrieve_documents(
         "context": format_context(chunks),
         "sources": sources,
         "grounded": True,
-        "retrieval_status": "relevant_context_found",
+        "retrieval_status": retrieval_status,
     }

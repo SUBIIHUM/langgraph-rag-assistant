@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     ollama_embedding_model: str = "nomic-embed-text"
     ollama_temperature: float = 0.0
 
+    mcp_enabled: bool = False
+    mcp_server_url: str = "http://127.0.0.1:8001/mcp"
+    mcp_timeout_seconds: float = 30.0
+
     vector_store_path: Path = Path("data/chroma")
     upload_path: Path = Path("uploads")
     collection_name: str = "rag_documents"

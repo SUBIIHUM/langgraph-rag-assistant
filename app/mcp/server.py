@@ -5,7 +5,6 @@ from mcp.server.fastmcp import FastMCP
 from app.retrieval.documents import list_indexed_documents
 from app.retrieval.service import search_documents
 
-
 mcp = FastMCP(
     name="RAG Document Tools",
     instructions=(

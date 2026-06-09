@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+langchain
+langgraph
+langchain-ollama
+pydantic
+pydantic-settings
+python-dotenv
+httpx

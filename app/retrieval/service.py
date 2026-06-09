@@ -20,6 +20,11 @@ async def search_documents(
     chunks: list[dict[str, Any]] = []
 
     for document, score in results:
+        score = float(score)
+
+        if score < settings.retrieval_score_threshold:
+            continue
+
         chunks.append(
             {
                 "content": document.page_content,
@@ -31,7 +36,7 @@ async def search_documents(
                 "chunk_id": document.metadata.get("chunk_id"),
                 "chunk_index": document.metadata.get("chunk_index"),
                 "page": document.metadata.get("page"),
-                "score": float(score),
+                "score": score,
                 "metadata": document.metadata,
             }
         )

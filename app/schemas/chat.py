@@ -22,6 +22,8 @@ class ChatResponse(BaseModel):
     answer: str
     route: str
     sources: list[SourceItem] = Field(default_factory=list)
+    grounded: bool
+    retrieval_status: str | None = None
 
 
 class UploadResponse(BaseModel):
@@ -46,3 +48,4 @@ class DocumentDeleteResponse(BaseModel):
     file_hash: str
     chunks_deleted: int
     message: str
+

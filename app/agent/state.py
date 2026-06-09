@@ -7,3 +7,5 @@ class AgentState(TypedDict):
     route: str
     context: str
     sources: list[dict[str, Any]]
+    grounded: bool
+    retrieval_status: str

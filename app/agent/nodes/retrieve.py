@@ -12,18 +12,28 @@ async def retrieve_documents(
 ) -> dict[str, Any]:
     chunks = await search_documents(state["query"])
 
-    sources = sources = [
-    {
-        "filename": chunk["filename"],
-        "chunk_id": chunk.get("chunk_id"),
-        "chunk_index": chunk.get("chunk_index"),
-        "page": chunk.get("page"),
-        "score": chunk.get("score"),
-    }
-    for chunk in chunks
-]
+    if not chunks:
+        return {
+            "context": "",
+            "sources": [],
+            "grounded": False,
+            "retrieval_status": "no_relevant_context",
+        }
+
+    sources = [
+        {
+            "filename": chunk["filename"],
+            "chunk_id": chunk.get("chunk_id"),
+            "chunk_index": chunk.get("chunk_index"),
+            "page": chunk.get("page"),
+            "score": chunk.get("score"),
+        }
+        for chunk in chunks
+    ]
 
     return {
         "context": format_context(chunks),
         "sources": sources,
+        "grounded": True,
+        "retrieval_status": "relevant_context_found",
     }

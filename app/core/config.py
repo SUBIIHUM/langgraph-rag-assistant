@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     chunk_size: int = 700
     chunk_overlap: int = 100
     retrieval_top_k: int = 4
+    retrieval_score_threshold: float = 0.45
 
     model_config = SettingsConfigDict(
         env_file=".env",

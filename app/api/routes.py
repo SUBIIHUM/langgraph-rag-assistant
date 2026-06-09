@@ -63,20 +63,24 @@ async def chat(
     request: ChatRequest,
 ) -> ChatResponse:
     result = await agent_graph.ainvoke(
-        {
-            "query": request.query,
-            "answer": "",
-            "route": "",
-            "context": "",
-            "sources": [],
-        }
-    )
+    {
+        "query": request.query,
+        "answer": "",
+        "route": "",
+        "context": "",
+        "sources": [],
+        "grounded": False,
+        "retrieval_status": "",
+    }
+)
 
     return ChatResponse(
-        answer=result["answer"],
-        route=result["route"],
-        sources=result.get("sources", []),
-    )
+    answer=result["answer"],
+    route=result["route"],
+    sources=result.get("sources", []),
+    grounded=result.get("grounded", False),
+    retrieval_status=result.get("retrieval_status"),
+)
 
 @router.get(
     "/documents",

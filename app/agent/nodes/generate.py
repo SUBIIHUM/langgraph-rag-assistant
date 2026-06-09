@@ -2,7 +2,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.agent.state import AgentState
 from app.llm.client import llm
-
+from typing import Any
 
 GENERAL_SYSTEM_PROMPT = """
 You are a helpful AI assistant.
@@ -10,6 +10,7 @@ You are a helpful AI assistant.
 Answer clearly and concisely.
 If you are uncertain, say that you are uncertain.
 """.strip()
+
 
 
 RAG_SYSTEM_PROMPT = """
@@ -31,7 +32,7 @@ Rules:
 
 async def generate_general_answer(
     state: AgentState,
-) -> dict[str, str]:
+) -> dict[str, Any]:
     try:
         response = await llm.ainvoke(
             [
@@ -42,25 +43,28 @@ async def generate_general_answer(
 
         return {
             "answer": str(response.content).strip(),
+            "grounded": False,
         }
 
     except Exception as exc:
         return {
             "answer": f"LLM generation failed: {exc}",
+            "grounded": False,
         }
 
 
 async def generate_rag_answer(
     state: AgentState,
-) -> dict[str, str]:
+) -> dict[str, str | bool]:
     context = state.get("context", "")
 
-    if not context:
+    if not context or not state.get("grounded", False):
         return {
             "answer": (
-                "I could not find relevant information "
-                "in the indexed documents."
-            )
+                "I could not find sufficiently relevant information "
+                "in the indexed documents to answer this question."
+            ),
+            "grounded": False,
         }
 
     user_prompt = f"""
@@ -72,7 +76,8 @@ Retrieved document context:
 Question:
 {state["query"]}
 
-Provide an answer with source citations.
+Answer only from the retrieved evidence.
+Include source citations.
 """.strip()
 
     try:
@@ -85,9 +90,11 @@ Provide an answer with source citations.
 
         return {
             "answer": str(response.content).strip(),
+            "grounded": True,
         }
 
     except Exception as exc:
         return {
             "answer": f"LLM generation failed: {exc}",
+            "grounded": False,
         }

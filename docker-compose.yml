@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: langgraph-rag-api
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      OLLAMA_MODEL: qwen2.5:3b
+      OLLAMA_EMBEDDING_MODEL: nomic-embed-text
+      OLLAMA_TEMPERATURE: "0"
+
+      VECTOR_STORE_PATH: /app/data/chroma
+      UPLOAD_PATH: /app/uploads
+      COLLECTION_NAME: rag_documents
+
+      CHUNK_SIZE: "700"
+      CHUNK_OVERLAP: "100"
+      RETRIEVAL_TOP_K: "4"
+      RETRIEVAL_SCORE_THRESHOLD: "0.45"
+
+    volumes:
+      - chroma_data:/app/data/chroma
+      - uploaded_files:/app/uploads
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:8000/health"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+
+
+volumes:
+  chroma_data:
+  uploaded_files:

@@ -15,9 +15,7 @@ class RouteDecision(BaseModel):
             "knowledge questions that do not depend on documents."
         )
     )
-    reason: str = Field(
-        description="A short explanation for the selected route."
-    )
+    reason: str = Field(description="A short explanation for the selected route.")
 
 
 ROUTER_SYSTEM_PROMPT = """

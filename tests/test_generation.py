@@ -19,6 +19,4 @@ async def test_rag_generation_refuses_without_context() -> None:
     )
 
     assert result["grounded"] is False
-    assert "could not find sufficiently relevant information" in (
-        result["answer"]
-    )
+    assert "could not find sufficiently relevant information" in (result["answer"])

@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from app.agent.graph import build_agent_graph
@@ -14,7 +16,6 @@ from app.schemas.chat import (
     UploadResponse,
 )
 
-
 router = APIRouter()
 agent_graph = build_agent_graph()
 
@@ -24,7 +25,7 @@ agent_graph = build_agent_graph()
     response_model=UploadResponse,
 )
 async def upload_document(
-    file: UploadFile = File(...),
+    file: Annotated[UploadFile, File(...)],
 ) -> UploadResponse:
     filename = file.filename or "unnamed.txt"
 

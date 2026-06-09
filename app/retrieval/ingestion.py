@@ -11,7 +11,6 @@ from pypdf import PdfReader
 from app.core.config import get_settings
 from app.retrieval.vector_store import vector_store
 
-
 SUPPORTED_FILE_TYPES = {".txt", ".pdf"}
 
 
@@ -77,9 +76,7 @@ def load_pdf_documents(
     try:
         reader = PdfReader(BytesIO(content))
     except Exception as exc:
-        raise ValueError(
-            "The uploaded file could not be read as a PDF."
-        ) from exc
+        raise ValueError("The uploaded file could not be read as a PDF.") from exc
 
     documents: list[Document] = []
 
@@ -133,9 +130,7 @@ def load_source_documents(
         )
 
     supported = ", ".join(sorted(SUPPORTED_FILE_TYPES))
-    raise ValueError(
-        f"Unsupported file type. Supported types: {supported}."
-    )
+    raise ValueError(f"Unsupported file type. Supported types: {supported}.")
 
 
 def index_document(
@@ -146,9 +141,7 @@ def index_document(
 
     if suffix not in SUPPORTED_FILE_TYPES:
         supported = ", ".join(sorted(SUPPORTED_FILE_TYPES))
-        raise ValueError(
-            f"Unsupported file type. Supported types: {supported}."
-        )
+        raise ValueError(f"Unsupported file type. Supported types: {supported}.")
 
     if not content:
         raise ValueError("The uploaded file is empty.")

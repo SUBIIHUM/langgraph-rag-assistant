@@ -1,5 +1,3 @@
-from typing import Any
-
 from pydantic import BaseModel, Field
 
 
@@ -18,6 +16,7 @@ class SourceItem(BaseModel):
     page: int | None = None
     score: float | None = None
 
+
 class ChatResponse(BaseModel):
     answer: str
     route: str
@@ -32,6 +31,7 @@ class UploadResponse(BaseModel):
     file_hash: str
     chunks_inserted: int
     message: str
+
 
 class DocumentItem(BaseModel):
     filename: str
@@ -49,4 +49,3 @@ class DocumentDeleteResponse(BaseModel):
     file_hash: str
     chunks_deleted: int
     message: str
-

@@ -1,8 +1,9 @@
+from typing import Any
+
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.agent.state import AgentState
 from app.llm.client import llm
-from typing import Any
 
 GENERAL_SYSTEM_PROMPT = """
 You are a helpful AI assistant.
@@ -10,7 +11,6 @@ You are a helpful AI assistant.
 Answer clearly and concisely.
 If you are uncertain, say that you are uncertain.
 """.strip()
-
 
 
 RAG_SYSTEM_PROMPT = """

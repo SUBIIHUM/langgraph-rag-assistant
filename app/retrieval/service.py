@@ -6,6 +6,7 @@ from app.retrieval.vector_store import vector_store
 
 async def search_documents(
     query: str,
+    top_k: int | None = None,
 ) -> list[dict[str, Any]]:
     settings = get_settings()
 
@@ -14,7 +15,7 @@ async def search_documents(
 
     results = await vector_store.asimilarity_search_with_relevance_scores(
         query=query,
-        k=settings.retrieval_top_k,
+        k=top_k or settings.retrieval_top_k,
     )
 
     chunks: list[dict[str, Any]] = []

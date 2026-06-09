@@ -13,3 +13,4 @@ chromadb
 python-multipart
 pypdf
 langfuse
+mcp

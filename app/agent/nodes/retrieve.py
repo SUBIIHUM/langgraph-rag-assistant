@@ -1,6 +1,5 @@
 from typing import Any
 
-
 from app.agent.state import AgentState
 from app.core.config import get_settings
 from app.mcp.client import search_documents_via_mcp

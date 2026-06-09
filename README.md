@@ -26,34 +26,13 @@ The project demonstrates how to build reliable infrastructure around a local LLM
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    U[User] --> API[FastAPI API]
-
-    API --> LG[LangGraph Agent]
-
-    LG --> ROUTER[Structured LLM Router]
-
-    ROUTER -->|General query| GENERAL[General Answer Node]
-    ROUTER -->|Document query| RETRIEVE[Retrieval Node]
-
-    RETRIEVE --> MCPCLIENT[MCP Client]
-    MCPCLIENT --> MCPSERVER[MCP Document Tools Service]
-
-    MCPSERVER --> EMB[Ollama Embeddings]
-    MCPSERVER --> CHROMA[(ChromaDB)]
-
-    RETRIEVE --> CONTEXT[Context Construction]
-    CONTEXT --> RAG[RAG Generation Node]
-
-    GENERAL --> LLM[Ollama Qwen 2.5]
-    RAG --> LLM
-
-    LG --> RESPONSE[Grounded API Response]
-
-    LG -. Traces .-> LANGFUSE[Langfuse]
-    RESPONSE -. Evaluation .-> EVAL[Deterministic Harness + DeepEval]
-```
+<p align="center">
+  <img
+    src="docs/images/architecture.png"
+    alt="System architecture"
+    width="950"
+  >
+</p>
 
 ## Agent Workflow
 
@@ -388,6 +367,14 @@ curl -X DELETE \
 
 ## Observability
 
+<p align="center">
+  <img
+    src="docs/images/langfuse-tracing.png"
+    alt="Langfuse tracing"
+    width="500"
+  >
+</p>
+
 Langfuse is integrated through a LangChain callback handler.
 
 Each chat request creates a trace containing operations such as:
@@ -418,6 +405,14 @@ The project includes two complementary evaluation layers.
 
 ### Deterministic evaluation
 
+<p align="center">
+  <img
+    src="docs/images/evaluation-deterministic.png"
+    alt="Deterministic evaluation results"
+    width="850"
+  >
+</p>
+
 ```bash
 ./scripts/evaluate.sh
 ```
@@ -443,6 +438,14 @@ Answer keyword accuracy: 1.0
 ```
 
 ### LLM-as-a-Judge
+
+<p align="center">
+  <img
+    src="docs/images/evaluation-llm-judge.png"
+    alt="DeepEval LLM-as-a-Judge results"
+    width="1000"
+  >
+</p>
 
 DeepEval uses Qwen 2.5 7B as an independent local judge.
 

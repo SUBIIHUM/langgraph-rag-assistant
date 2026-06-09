@@ -13,10 +13,24 @@ async def retrieve_documents(
     settings = get_settings()
 
     if settings.mcp_enabled:
-        chunks = await search_documents_via_mcp(
-            query=state["query"],
-        )
-        retrieval_status = "relevant_context_found_via_mcp"
+        try:
+            chunks = await search_documents_via_mcp(
+                query=state["query"],
+            )
+            retrieval_status = "relevant_context_found_via_mcp"
+
+        except Exception as exc:
+            return {
+                "context": "",
+                "sources": [],
+                "grounded": False,
+                "retrieval_status": "mcp_service_unavailable",
+                "answer": (
+                    "The document retrieval service is temporarily "
+                    "unavailable. Please try again later."
+                ),
+                "retrieval_error": str(exc),
+            }
     else:
         chunks = await search_documents(
             query=state["query"],

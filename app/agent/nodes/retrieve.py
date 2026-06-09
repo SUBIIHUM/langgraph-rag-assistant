@@ -1,13 +1,28 @@
+from typing import Any
+
 from app.agent.state import AgentState
+from app.retrieval.service import (
+    format_context,
+    search_documents,
+)
 
 
-async def retrieve_documents(state: AgentState) -> dict[str, str]:
-    query = state["query"]
+async def retrieve_documents(
+    state: AgentState,
+) -> dict[str, Any]:
+    chunks = await search_documents(state["query"])
 
-    context = (
-        "Document retrieval has been triggered for the query: "
-        f"{query}. "
-        "A vector database will be connected in the next development stage."
-    )
+    sources = [
+        {
+            "filename": chunk["filename"],
+            "chunk_id": chunk.get("chunk_id"),
+            "chunk_index": chunk.get("chunk_index"),
+            "score": chunk.get("score"),
+        }
+        for chunk in chunks
+    ]
 
-    return {"context": context}
+    return {
+        "context": format_context(chunks),
+        "sources": sources,
+    }

@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -9,6 +11,20 @@ class ChatRequest(BaseModel):
     )
 
 
+class SourceItem(BaseModel):
+    filename: str
+    chunk_id: str | None = None
+    chunk_index: int | None = None
+    score: float | None = None
+
+
 class ChatResponse(BaseModel):
     answer: str
     route: str
+    sources: list[SourceItem] = Field(default_factory=list)
+
+
+class UploadResponse(BaseModel):
+    filename: str
+    file_hash: str
+    chunks_inserted: int

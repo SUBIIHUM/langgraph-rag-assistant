@@ -1,0 +1,63 @@
+from typing import Any
+
+from app.core.config import get_settings
+from app.retrieval.vector_store import vector_store
+
+
+async def search_documents(
+    query: str,
+) -> list[dict[str, Any]]:
+    settings = get_settings()
+
+    if not query.strip():
+        return []
+
+    results = await vector_store.asimilarity_search_with_relevance_scores(
+        query=query,
+        k=settings.retrieval_top_k,
+    )
+
+    chunks: list[dict[str, Any]] = []
+
+    for document, score in results:
+        chunks.append(
+            {
+                "content": document.page_content,
+                "filename": document.metadata.get(
+                    "filename",
+                    "unknown",
+                ),
+                "file_hash": document.metadata.get("file_hash"),
+                "chunk_id": document.metadata.get("chunk_id"),
+                "chunk_index": document.metadata.get("chunk_index"),
+                "score": float(score),
+                "metadata": document.metadata,
+            }
+        )
+
+    return chunks
+
+
+def format_context(
+    chunks: list[dict[str, Any]],
+) -> str:
+    if not chunks:
+        return ""
+
+    formatted_chunks: list[str] = []
+
+    for index, chunk in enumerate(chunks, start=1):
+        formatted_chunks.append(
+            "\n".join(
+                [
+                    f"[Source {index}]",
+                    f"Filename: {chunk['filename']}",
+                    f"Chunk: {chunk.get('chunk_index')}",
+                    f"Relevance: {chunk.get('score', 0):.4f}",
+                    "Content:",
+                    chunk["content"],
+                ]
+            )
+        )
+
+    return "\n\n".join(formatted_chunks)

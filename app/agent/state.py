@@ -1,4 +1,4 @@
-from typing import TypedDict
+from typing import Any, TypedDict
 
 
 class AgentState(TypedDict):
@@ -6,3 +6,4 @@ class AgentState(TypedDict):
     answer: str
     route: str
     context: str
+    sources: list[dict[str, Any]]

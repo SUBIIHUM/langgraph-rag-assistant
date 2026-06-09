@@ -7,3 +7,7 @@ pydantic
 pydantic-settings
 python-dotenv
 httpx
+langchain-chroma
+langchain-text-splitters
+chromadb
+python-multipart

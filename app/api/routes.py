@@ -1,6 +1,10 @@
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from app.agent.graph import build_agent_graph
+from app.retrieval.documents import (
+    delete_document_by_hash,
+    list_indexed_documents,
+)
 from app.retrieval.ingestion import index_document
 from app.schemas.chat import (
     ChatRequest,
@@ -9,11 +13,6 @@ from app.schemas.chat import (
     DocumentListResponse,
     UploadResponse,
 )
-from app.retrieval.documents import (
-    delete_document_by_hash,
-    list_indexed_documents,
-)
-
 
 
 router = APIRouter()
@@ -63,24 +62,27 @@ async def chat(
     request: ChatRequest,
 ) -> ChatResponse:
     result = await agent_graph.ainvoke(
-    {
-        "query": request.query,
-        "answer": "",
-        "route": "",
-        "context": "",
-        "sources": [],
-        "grounded": False,
-        "retrieval_status": "",
-    }
-)
+        {
+            "query": request.query,
+            "answer": "",
+            "route": "",
+            "route_reason": "",
+            "context": "",
+            "sources": [],
+            "grounded": False,
+            "retrieval_status": "",
+        }
+    )
 
     return ChatResponse(
-    answer=result["answer"],
-    route=result["route"],
-    sources=result.get("sources", []),
-    grounded=result.get("grounded", False),
-    retrieval_status=result.get("retrieval_status"),
-)
+        answer=result["answer"],
+        route=result["route"],
+        route_reason=result.get("route_reason"),
+        sources=result.get("sources", []),
+        grounded=result.get("grounded", False),
+        retrieval_status=result.get("retrieval_status") or None,
+    )
+
 
 @router.get(
     "/documents",

@@ -21,8 +21,9 @@ class SourceItem(BaseModel):
 class ChatResponse(BaseModel):
     answer: str
     route: str
+    route_reason: str | None = None
     sources: list[SourceItem] = Field(default_factory=list)
-    grounded: bool
+    grounded: bool = False
     retrieval_status: str | None = None
 
 

@@ -195,7 +195,7 @@ async def async_main() -> int:
     )
     parser.add_argument(
         "--judge-model",
-        default="qwen2.5:3b",
+        default="qwen2.5:7b",
     )
     parser.add_argument(
         "--threshold",
@@ -246,11 +246,16 @@ async def async_main() -> int:
 
     passed = sum(result.passed for result in results)
 
+    average_score = (
+        sum(result.score for result in results) / len(results) if results else 0.0
+    )
+
     print("\nSummary")
     print("=" * 80)
     print(f"Total: {len(results)}")
     print(f"Passed: {passed}")
     print(f"Failed: {len(results) - passed}")
+    print(f"Average score: {average_score:.4f}")
     print(f"Report: {report_path}")
 
     if passed != len(results) and not args.allow_failures:

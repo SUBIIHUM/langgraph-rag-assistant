@@ -24,6 +24,10 @@ services:
       RETRIEVAL_TOP_K: "4"
       RETRIEVAL_SCORE_THRESHOLD: "0.45"
 
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL}
+
     volumes:
       - chroma_data:/app/data/chroma
       - uploaded_files:/app/uploads

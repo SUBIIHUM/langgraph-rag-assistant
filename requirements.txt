@@ -12,3 +12,4 @@ langchain-text-splitters
 chromadb
 python-multipart
 pypdf
+langfuse

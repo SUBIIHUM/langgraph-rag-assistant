@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from app.agent.graph import build_agent_graph
+from app.observability.langfuse import create_langfuse_handler
 from app.retrieval.documents import (
     delete_document_by_hash,
     list_indexed_documents,
@@ -62,17 +63,34 @@ async def upload_document(
 async def chat(
     request: ChatRequest,
 ) -> ChatResponse:
+    initial_state = {
+        "query": request.query,
+        "answer": "",
+        "route": "",
+        "route_reason": "",
+        "context": "",
+        "sources": [],
+        "grounded": False,
+        "retrieval_status": "",
+    }
+
+    langfuse_handler = create_langfuse_handler()
+
     result = await agent_graph.ainvoke(
-        {
-            "query": request.query,
-            "answer": "",
-            "route": "",
-            "route_reason": "",
-            "context": "",
-            "sources": [],
-            "grounded": False,
-            "retrieval_status": "",
-        }
+        initial_state,
+        config={
+            "callbacks": [langfuse_handler],
+            "run_name": "rag-chat-request",
+            "metadata": {
+                "endpoint": "/chat",
+                "query_length": len(request.query),
+                "langfuse_tags": [
+                    "langgraph",
+                    "rag",
+                    "ollama",
+                ],
+            },
+        },
     )
 
     return ChatResponse(

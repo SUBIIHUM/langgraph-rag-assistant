@@ -27,3 +27,7 @@ vector_store/
 .DS_Store
 Thumbs.db
 .env.docker
+
+# Evaluation outputs
+evaluation/results/*.json
+evaluation/results/*.csv

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "general_capital_japan",
+    "query": "What is the capital of Japan?",
+    "expected_route": "general",
+    "expected_grounded": false,
+    "expected_document": null,
+    "expected_answer_keywords": ["Tokyo"]
+  },
+  {
+    "id": "policy_remote_days",
+    "query": "According to the company policy, how many days per week may employees work remotely?",
+    "expected_route": "document",
+    "expected_grounded": true,
+    "expected_document": "company_policy.txt",
+    "expected_answer_keywords": ["two days"]
+  },
+  {
+    "id": "policy_working_hours",
+    "query": "According to the company policy, what are the normal working hours?",
+    "expected_route": "document",
+    "expected_grounded": true,
+    "expected_document": "company_policy.txt",
+    "expected_answer_keywords": ["09:00", "18:00"]
+  },
+  {
+    "id": "policy_unknown_bonus",
+    "query": "According to the company policy, what is the annual employee bonus?",
+    "expected_route": "document",
+    "expected_grounded": false,
+    "expected_document": null,
+    "expected_answer_keywords": []
+  },
+  {
+    "id": "dissertation_method",
+    "query": "What computational method is used for option pricing in the dissertation?",
+    "expected_route": "document",
+    "expected_grounded": true,
+    "expected_document": "Muratbay_Abilmansur_Disser.pdf",
+    "expected_answer_keywords": [
+      "Monte Carlo",
+      "CUDA"
+    ]
+  }
+]

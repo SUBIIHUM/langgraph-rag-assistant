@@ -15,6 +15,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
             "query": request.query,
             "answer": "",
             "route": "",
+            "context": "",
         }
     )
 

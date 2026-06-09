@@ -1,4 +1,7 @@
+from typing import Literal
+
 from app.agent.state import AgentState
+
 
 async def classify_query(state: AgentState) -> dict[str, str]:
     query = state["query"].lower()
@@ -8,10 +11,14 @@ async def classify_query(state: AgentState) -> dict[str, str]:
         "file",
         "pdf",
         "report",
+        "policy",
+        "instruction",
         "документ",
         "файл",
         "отчёт",
         "отчет",
+        "инструкция",
+        "регламент",
     }
 
     route = (
@@ -21,3 +28,12 @@ async def classify_query(state: AgentState) -> dict[str, str]:
     )
 
     return {"route": route}
+
+
+def route_query(
+    state: AgentState,
+) -> Literal["retrieve_documents", "generate_general_answer"]:
+    if state["route"] == "document":
+        return "retrieve_documents"
+
+    return "generate_general_answer"

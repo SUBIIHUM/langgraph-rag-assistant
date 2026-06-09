@@ -5,3 +5,4 @@ class AgentState(TypedDict):
     query: str
     answer: str
     route: str
+    context: str

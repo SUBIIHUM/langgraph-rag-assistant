@@ -31,3 +31,4 @@ Thumbs.db
 # Evaluation outputs
 evaluation/results/*.json
 evaluation/results/*.csv
+!.env.example

@@ -15,8 +15,8 @@ class SourceItem(BaseModel):
     filename: str
     chunk_id: str | None = None
     chunk_index: int | None = None
+    page: int | None = None
     score: float | None = None
-
 
 class ChatResponse(BaseModel):
     answer: str

@@ -12,15 +12,16 @@ async def retrieve_documents(
 ) -> dict[str, Any]:
     chunks = await search_documents(state["query"])
 
-    sources = [
-        {
-            "filename": chunk["filename"],
-            "chunk_id": chunk.get("chunk_id"),
-            "chunk_index": chunk.get("chunk_index"),
-            "score": chunk.get("score"),
-        }
-        for chunk in chunks
-    ]
+    sources = sources = [
+    {
+        "filename": chunk["filename"],
+        "chunk_id": chunk.get("chunk_id"),
+        "chunk_index": chunk.get("chunk_index"),
+        "page": chunk.get("page"),
+        "score": chunk.get("score"),
+    }
+    for chunk in chunks
+]
 
     return {
         "context": format_context(chunks),

@@ -30,6 +30,7 @@ async def search_documents(
                 "file_hash": document.metadata.get("file_hash"),
                 "chunk_id": document.metadata.get("chunk_id"),
                 "chunk_index": document.metadata.get("chunk_index"),
+                "page": document.metadata.get("page"),
                 "score": float(score),
                 "metadata": document.metadata,
             }
@@ -47,17 +48,25 @@ def format_context(
     formatted_chunks: list[str] = []
 
     for index, chunk in enumerate(chunks, start=1):
-        formatted_chunks.append(
-            "\n".join(
-                [
-                    f"[Source {index}]",
-                    f"Filename: {chunk['filename']}",
-                    f"Chunk: {chunk.get('chunk_index')}",
-                    f"Relevance: {chunk.get('score', 0):.4f}",
-                    "Content:",
-                    chunk["content"],
-                ]
-            )
+        page = chunk.get("page")
+
+        source_lines = [
+            f"[Source {index}]",
+            f"Filename: {chunk['filename']}",
+        ]
+
+        if page is not None:
+            source_lines.append(f"Page: {page}")
+
+        source_lines.extend(
+            [
+                f"Chunk: {chunk.get('chunk_index')}",
+                f"Relevance: {chunk.get('score', 0):.4f}",
+                "Content:",
+                chunk["content"],
+            ]
         )
+
+        formatted_chunks.append("\n".join(source_lines))
 
     return "\n\n".join(formatted_chunks)

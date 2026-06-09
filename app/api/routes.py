@@ -1,7 +1,7 @@
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from app.agent.graph import build_agent_graph
-from app.retrieval.ingestion import index_text_document
+from app.retrieval.ingestion import index_document
 from app.schemas.chat import (
     ChatRequest,
     ChatResponse,
@@ -32,7 +32,7 @@ async def upload_document(
     try:
         content = await file.read()
 
-        result = index_text_document(
+        result = index_document(
             filename=filename,
             content=content,
         )

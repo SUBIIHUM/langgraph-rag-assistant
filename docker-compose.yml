@@ -68,9 +68,6 @@ services:
 
     command: ["python", "-m", "app.mcp.server"]
 
-    ports:
-      - "18001:8001"
-
     environment:
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
       OLLAMA_EMBEDDING_MODEL: nomic-embed-text
